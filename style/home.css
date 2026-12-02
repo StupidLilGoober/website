@@ -2,3 +2,22 @@
   display: grid;
   grid-template-columns: 3fr 1fr;
 }
+
+@keyframes usa {
+  33% {
+    color: rgb(255, 0, 0);
+  }
+  66% {
+    color: rgb(0, 0, 255);
+  }
+  100% {
+    color: rgb(255, 255, 255);
+  }
+}
+
+.usa {
+  animation: usa;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: 1s;
+}
