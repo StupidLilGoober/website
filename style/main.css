@@ -19,13 +19,16 @@ a:hover {
   color: white;
 }
 
-.pfp {
-  background-color: rgb(60, 60, 70);
+.pfp, .logo {
   transform: scale(1.0);
   transition: transform 0.5s ease;
 }
 
-.pfp:hover {
+.logo {
+  filter: brightness(0) invert(1);
+}
+
+.pfp:hover, .logo:hover {
   transform: scale(1.1);
   cursor: pointer;
 }
