@@ -1,7 +1,2 @@
 User-Agent: *
 Sitemap: https://domkolp.com/sitemap.xml
-Disallow: /data/
-Disallow: /image/
-Disallow: /script/
-Disallow: /style/
-Crawl-delay: 5
