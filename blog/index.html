@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="../assets/style/main.css">
+    <title>Dominic Kolp - Blog</title>
+  </head>
+  <body>
+    <div id="background"></div>
+    <div id="header"></div>
+    <h1>Blog</h1>
+    <div id="content"></div>
+
+    <script src="../assets/scripts/loadrss.js"></script>
+    <script src="../assets/scripts/renderblog.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script>
+async function buildList() {
+  list = await loadRSS("../assets/rss/blog.rss")
+  list.forEach((item) => {
+    const element = `
+    <div>
+      <h2>${item.title}</h2>
+      <a href="${item.link.replace("https://domkolp.com/blog/", "")}"><em>Read this blog</em></a>
+      <p><em>${item.pubDate}</em></p>
+      <p>${item.description}</p>
+    </div>
+    `
+    const content = document.getElementById("content")
+    content.insertAdjacentHTML("beforeend", element)
+  })
+}
+
+const params = new URLSearchParams(window.location.search);
+const blog = params.get("blog")
+
+if (blog == null) {
+  buildList()
+} else {
+  document.getElementsByTagName("h1")[0].remove()
+  renderBlog(blog)
+}
+    </script>
+    <script src="../assets/scripts/universal.js"></script>
+  </body>
+</html>
