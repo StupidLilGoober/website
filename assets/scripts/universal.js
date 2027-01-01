@@ -9,6 +9,7 @@ header.innerHTML = `
   <a href="/blog/index.html">Blog</a>
   <a href="/projects/index.html">Projects</a>
   <a href="/socials/index.html">Socials</a>
+  <a href="/no-ai/index.html">No AI</a>
   <a href="/assets/rss/blog.rss">RSS</a>
 </span>
 `
